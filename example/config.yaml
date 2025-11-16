@@ -1,0 +1,45 @@
+server:
+  host: "localhost"
+  port: 8080
+  timeout: "3s"
+  max_connections: 100
+  maintenance_mode: false
+
+features:
+  debug: true
+  tags:
+    - api
+    - core
+    - beta
+  enabled: true
+  retries: 3
+
+metadata:
+  a: "10"
+  b: "20"
+  version: "1.2.3"
+  properties:
+    max_items: "50"
+    storage_path: "/data"
+
+database:
+  url: "postgres://user:pass@localhost/db"
+  pool_size: 5
+  max_idle_connections: 10
+  retry_interval: "10s"
+
+services:
+  payment:
+    enabled: true
+    url: "http://payment.local"
+  shipping:
+    enabled: false
+    url: "http://shipping.local"
+
+users:
+  - id: 1
+    name: "John Doe"
+    active: true
+  - id: 2
+    name: "Jane Smith"
+    active: false
